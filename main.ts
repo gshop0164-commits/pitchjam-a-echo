@@ -10,6 +10,11 @@ const PITCH = [
   "Why replay: Every dungeon is generated from a new soundscape — dripping caves, humming ruins, whispering forests — and your sketch accuracy unlocks new echo tools, so no two maps ever sound alike.",
 ].join("\n");
 
+// Guard: the gate requires exactly four lines and 1–800 characters.
+if (PITCH.split("\n").length !== 4 || PITCH.length < 1 || PITCH.length > 800) {
+  throw new Error(`Pitch violates the gate: ${PITCH.split("\n").length} lines, ${PITCH.length} chars`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", PITCH + "\n", "utf8");
 console.log(`Wrote /output/entry.txt (${PITCH.length} characters)`);
